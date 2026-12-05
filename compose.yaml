@@ -39,7 +39,7 @@ services:
     healthcheck:
       test:
       - CMD-SHELL
-      - curl -sS --max-time 3 -o /dev/null -w '%{http_code}' http://localhost:8083/api/v1/orders
+      - curl -sS --max-time 3 -o /dev/null -w '%{http_code}' http://localhost:8083/api/orders
         | grep -qx 401
       interval: 5s
       timeout: 4s

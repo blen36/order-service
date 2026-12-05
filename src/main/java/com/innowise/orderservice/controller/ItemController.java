@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/items")
+@RequestMapping("/api/items")
 public class ItemController {
     private final ItemService items;
 
@@ -21,7 +21,7 @@ public class ItemController {
     @PostMapping
     public ResponseEntity<ItemView> create(@Valid @RequestBody ItemRequest request) {
         var item = items.create(request);
-        return ResponseEntity.created(URI.create("/api/v1/items/" + item.id())).body(item);
+        return ResponseEntity.created(URI.create("/api/items/" + item.id())).body(item);
     }
 
     @GetMapping("/{id}")

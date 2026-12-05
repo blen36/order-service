@@ -15,7 +15,7 @@ public class UserDirectory {
     private final RestClient client;
     private final CircuitBreaker breaker;
 
-    public UserDirectory(@Value("${USER_SERVICE_URL:http://localhost:8081}") String baseUrl) {
+    public UserDirectory(@Value("${order.services.user-url:${USER_SERVICE_URL:http://localhost:8081}}") String baseUrl) {
         var transport = new SimpleClientHttpRequestFactory();
         transport.setConnectTimeout(Duration.ofSeconds(2));
         transport.setReadTimeout(Duration.ofSeconds(3));

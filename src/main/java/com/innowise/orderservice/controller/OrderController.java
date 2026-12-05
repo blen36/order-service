@@ -16,7 +16,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/orders")
+@RequestMapping("/api/orders")
 public class OrderController {
     private final OrderService orders;
 
@@ -27,7 +27,7 @@ public class OrderController {
     @PostMapping
     public ResponseEntity<OrderView> create(@Valid @RequestBody CreateOrder request, @AuthenticationPrincipal Jwt jwt) {
         var order = orders.create(request, access(jwt), jwt.getTokenValue());
-        return ResponseEntity.created(URI.create("/api/v1/orders/" + order.id())).body(order);
+        return ResponseEntity.created(URI.create("/api/orders/" + order.id())).body(order);
     }
 
     @GetMapping("/{id}")

@@ -17,7 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 @Configuration
 public class OrderSecurityConfig {
     @Bean
-    JwtDecoder orderDecoder(@Value("${AUTH_JWKS_URI:http://localhost:8082/.well-known/jwks.json}") String uri,
+    JwtDecoder orderDecoder(@Value("${order.jwt.jwk-set-uri:${AUTH_JWKS_URI:http://localhost:8082/.well-known/jwks.json}}") String uri,
                             @Value("${AUTH_JWT_ISSUER:authentication-service}") String issuer,
                             @Value("${AUTH_JWT_AUDIENCE:java-advanced-api}") String audience) {
         return JwtSupport.decoder(NimbusJwtDecoder.withJwkSetUri(uri).build(), issuer, audience, "access");
@@ -40,7 +40,8 @@ public class OrderSecurityConfig {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(rules -> rules
-                        .requestMatchers("/api/v1/items", "/api/v1/items/**").hasRole("ADMIN")
+                        .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                        .requestMatchers("/api/items", "/api/items/**").hasRole("ADMIN")
                         .anyRequest().hasAnyRole("USER", "ADMIN"))
                 .exceptionHandling(e -> e.authenticationEntryPoint(unauthorized).accessDeniedHandler(forbidden))
                 .oauth2ResourceServer(r -> r.jwt(j -> j.jwtAuthenticationConverter(converter))

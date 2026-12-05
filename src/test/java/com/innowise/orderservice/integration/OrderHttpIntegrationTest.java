@@ -175,7 +175,7 @@ class OrderHttpIntegrationTest {
     private long createOrder(String buyer, String email, long item, int quantity) throws Exception {
         var response = call("POST", "/orders", buyer, newOrder(email, item, quantity), 201);
         long id = body(response).path("id").asLong();
-        assertThat(response.headers().firstValue("Location")).hasValue("/api/v1/orders/" + id);
+        assertThat(response.headers().firstValue("Location")).hasValue("/api/orders/" + id);
         return id;
     }
 
@@ -190,7 +190,7 @@ class OrderHttpIntegrationTest {
     }
 
     private HttpResponse<String> call(String method, String path, String token, String payload, int status) throws Exception {
-        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1" + path))
+        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api" + path))
                 .timeout(java.time.Duration.ofSeconds(15));
         if (token != null) {
             request.header("Authorization", "Bearer " + token);
